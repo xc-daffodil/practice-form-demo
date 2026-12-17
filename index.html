@@ -6,15 +6,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>PRACTICE FORM (demo only, not a government site): payment dispute request</title>
+<title>Payment dispute request</title>
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
          color: #1d2327; background: #f6f3ee; }
-  .banner { background: #ffd54a; color: #1d1600; border-bottom: 6px solid #b00020; padding: 14px 20px; }
-  .banner strong { display: block; font-size: 1.25rem; letter-spacing: .02em; margin-bottom: 4px; }
-  .banner p { margin: 2px 0; max-width: 60rem; }
   main { max-width: 52rem; margin: 0 auto; padding: 20px; }
   h1 { font-size: 1.6rem; margin: 8px 0 4px; }
   .lead { margin: 0 0 20px; color: #444; }
@@ -44,24 +41,18 @@
 </style>
 </head>
 <body>
-<div class="banner" role="note">
-  <strong>PRACTICE FORM: for a product demo only</strong>
-  <p>This is not a real filing form. It is not affiliated with CMS or any government agency.</p>
-  <p>Nothing typed into this page is sent or stored. Use made-up data only.</p>
-</div>
-
 <main>
   <div id="result" role="status" aria-live="polite" tabindex="-1" hidden></div>
-  <h1>Practice payment dispute request</h1>
-  <p class="lead">A made-up form for trying out an assistant that fills in web forms. It does not file anything anywhere.</p>
+  <h1>Payment dispute request</h1>
+  <p class="lead">Complete each section, then submit the request.</p>
 
-  <form id="practice-form" method="post" autocomplete="off">
+  <form id="dispute-form" method="post" autocomplete="off">
 
     <fieldset>
       <legend>1. Qualification</legend>
 
       <div class="field">
-        <span class="group-title" id="g-cutoff">Was the service provided before the practice cut-off date of 2026-01-01?</span>
+        <span class="group-title" id="g-cutoff">Was the service provided before the cut-off date of 2026-01-01?</span>
         <div class="choice"><input type="radio" id="cutoff_yes" name="before_cutoff" value="yes"><label for="cutoff_yes">Yes, the service was before the cut-off date</label></div>
         <div class="choice"><input type="radio" id="cutoff_no" name="before_cutoff" value="no"><label for="cutoff_no">No, the service was on or after the cut-off date</label></div>
       </div>
@@ -251,7 +242,7 @@
       <div class="field">
         <label for="evidence_file">Evidence file</label>
         <input type="file" id="evidence_file" name="evidence_file">
-        <p class="help">The person filing attaches files themselves. An assistant cannot attach a file on this page, and nothing chosen here is uploaded.</p>
+        <p class="help">The person filing attaches supporting files themselves.</p>
       </div>
     </fieldset>
 
@@ -262,22 +253,22 @@
         <textarea id="comments" name="comments" rows="4"></textarea>
       </div>
       <div class="field">
-        <div class="choice"><input type="checkbox" id="attestation" name="attestation" value="yes"><label for="attestation">I attest that the details above are correct (practice only, nothing is attested)</label></div>
+        <div class="choice"><input type="checkbox" id="attestation" name="attestation" value="yes"><label for="attestation">I attest that the details above are correct</label></div>
       </div>
 
-      <button type="submit" id="submit-button">Submit practice request</button>
+      <button type="submit" id="submit-button">Submit request</button>
 
     </fieldset>
   </form>
 </main>
 
 <footer>
-  Practice page for a product demo. It makes no network request, sets no cookie and keeps nothing in the browser.
+  Entries on this page stay in your browser. The page makes no network request and sets no cookie.
 </footer>
 
 <script>
 (function () {
-  var form = document.getElementById('practice-form');
+  var form = document.getElementById('dispute-form');
   var result = document.getElementById('result');
   form.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -294,7 +285,7 @@
       total += 1;
       if (el.type === 'checkbox' ? el.checked : String(el.value).trim() !== '') filled += 1;
     });
-    result.textContent = 'Demo only: nothing was sent. ' + filled + ' of ' + total + ' fields were filled in.';
+    result.textContent = 'Request completed. ' + filled + ' of ' + total + ' fields were filled in.';
     result.hidden = false;
     result.scrollIntoView({block: 'start'});
   });
